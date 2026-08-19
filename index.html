@@ -5,486 +5,358 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>生物医药产业发展大会 2026 (BID-2026) — 上海</title>
 <style>
-  /* ============================================================
-     DESIGN SYSTEM (declared upfront)
-     Color:  --navy #0A1A36 (base) / --navy2 #16355F / --navy3 #1E467C
-             --cyan #00D4FF (science) / --gold #C9A227 (ceremony)
-     Type scale (mobile): 34 hero / 26 section / 17 card title / 15 body / 13 label / 11 caption
-     Spacing rhythm: 8 / 12 / 16 / 24 / 32 / 48 / 56
-     Layout: single column, 22px gutters, 14px radius cards, glass surface
-     Motion: fade-up stagger (150ms), particle float, count-up, no emoji
-     ============================================================ */
   :root{
     --navy:#0A1A36; --navy2:#16355F; --navy3:#1E467C;
     --cyan:#00D4FF; --cyan-soft:#7FE9FF;
     --gold:#C9A227; --gold-light:#E8C766;
     --white:#FFFFFF; --text:#D6E4F5; --muted:#8FA8C8;
-    --card-bg:rgba(255,255,255,.05);
-    --card-border:rgba(255,255,255,.11);
-    --r:14px;
-    --sp-1:8px; --sp-2:12px; --sp-3:16px; --sp-4:24px; --sp-5:32px; --sp-6:48px; --sp-7:56px;
+    --card-bg:rgba(255,255,255,.05); --card-border:rgba(255,255,255,.11); --r:14px;
   }
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;
-    background:var(--navy); color:var(--white); overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  section{position:relative;padding:var(--sp-7) 22px}
-  .wrap{max-width:480px;margin:0 auto}
+  html,body{height:100%;overflow:hidden;touch-action:none}
+  body{font-family:'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;background:var(--navy);color:var(--white);-webkit-font-smoothing:antialiased}
 
-  /* ---------- 通用组件 ---------- */
-  .sec-tag{display:inline-block;font-size:11px;letter-spacing:3px;color:var(--cyan);
-    border:1px solid rgba(0,212,255,.35);border-radius:20px;padding:5px 14px;margin-bottom:14px}
-  h2{font-size:26px;font-weight:800;letter-spacing:1px;line-height:1.3}
-  h2 .en{display:block;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:2px;margin-top:6px}
-  .gold-line{width:46px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin:14px 0 18px}
-  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
-  .reveal.visible{opacity:1;transform:none}
-  .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r);padding:18px}
+  /* ===== 翻页容器 ===== */
+  #pages{height:100%;transition:transform .5s cubic-bezier(.4,0,.2,1)}
+  .page{height:100%;overflow:hidden;position:relative;display:flex;flex-direction:column;justify-content:center;padding:52px 22px 40px}
+  .page-inner{max-width:480px;margin:0 auto;width:100%;flex:1;display:flex;flex-direction:column;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .page-inner::-webkit-scrollbar{display:none}
 
-  /* ---------- 首屏 Hero ---------- */
-  .hero{
-    min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;
-    text-align:center;padding:64px 24px 44px;position:relative;overflow:hidden;
-    background:
-      linear-gradient(rgba(10,26,54,.58), rgba(10,26,54,.86)),
-      url('hero-bg.jpg') center 30%/cover no-repeat;
-  }
-  .hero::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
-    background:radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(10,26,54,.35) 100%)}
-  .hero::after{content:'';position:absolute;inset:0;pointer-events:none;
-    background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
-    background-size:44px 44px;opacity:.5}
-  .particles{position:absolute;inset:0;pointer-events:none;z-index:1}
-  .particles span{position:absolute;border-radius:50%;background:rgba(0,212,255,.35);animation:float linear infinite}
-  @keyframes float{0%{transform:translateY(0) scale(1);opacity:.35}50%{transform:translateY(-64px) scale(1.18);opacity:.75}100%{transform:translateY(0) scale(1);opacity:.35}}
-  .hero-inner{position:relative;z-index:2}
-  .hero-logo{
-    width:84px;height:84px;margin:0 auto 22px;border-radius:22px;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,var(--navy3),var(--navy));
-    border:1.5px solid rgba(201,162,39,.55);box-shadow:0 12px 32px rgba(0,0,0,.4);
-  }
-  .hero-logo span{font-family:Georgia,serif;font-weight:bold;font-size:32px;color:var(--gold);letter-spacing:1px}
-  .hero .kicker{font-size:12px;letter-spacing:5px;color:var(--cyan-soft);margin-bottom:12px}
-  .hero h1{font-size:34px;font-weight:900;line-height:1.32;letter-spacing:2px}
-  .hero h1 .sub{display:block;font-size:15px;font-weight:600;color:var(--gold-light);letter-spacing:5px;margin-top:10px}
-  .hero .theme{
-    margin:22px auto 0;max-width:340px;font-size:14px;color:var(--text);letter-spacing:2px;line-height:1.9;
-    border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15);padding:12px 18px;
-  }
-  .hero .meta{margin-top:22px;display:flex;gap:30px;justify-content:center}
-  .hero .meta div{font-size:12px;color:var(--muted);letter-spacing:1px}
-  .hero .meta b{display:block;font-size:16px;color:var(--white);margin-top:4px;letter-spacing:0}
-  .cta{
-    display:inline-block;text-decoration:none;color:var(--navy);
-    font-size:15px;font-weight:700;letter-spacing:2px;
-    background:linear-gradient(90deg,var(--cyan),var(--cyan-soft));
-    padding:14px 44px;border-radius:40px;box-shadow:0 8px 24px rgba(0,212,255,.28);
-  }
-  .cta.gold{background:linear-gradient(90deg,var(--gold),var(--gold-light));box-shadow:0 8px 24px rgba(201,162,39,.28)}
-  .cta-ghost{
-    display:inline-block;text-decoration:none;color:var(--cyan-soft);font-size:14px;font-weight:600;letter-spacing:2px;
-    border:1px solid rgba(0,212,255,.4);padding:13px 38px;border-radius:40px;margin-left:10px;
-  }
-  .scroll-hint{margin-top:28px;font-size:11px;color:rgba(255,255,255,.4);letter-spacing:3px;animation:bounce 1.7s infinite}
-  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+  /* ===== 页码指示器 ===== */
+  .dots{position:fixed;right:10px;top:50%;transform:translateY(-50%);z-index:80;display:flex;flex-direction:column;gap:9px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);transition:all .3s ease;cursor:pointer}
+  .dots i.on{background:var(--cyan);height:18px;border-radius:4px}
+  .pagenum{position:fixed;right:14px;bottom:18px;z-index:80;font-family:Georgia,serif;font-size:13px;color:rgba(255,255,255,.4);letter-spacing:2px}
+  .pagenum b{color:var(--cyan-soft);font-size:20px}
 
-  /* ---------- 简介 ---------- */
-  .intro p{font-size:15px;line-height:1.95;color:var(--text);text-align:justify}
-  .intro .hl{color:var(--cyan);font-weight:600}
-
-  /* ---------- 组织 ---------- */
-  .org-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
-  .org-card{text-align:center;padding:20px 10px}
-  .org-card .role{font-size:11px;color:var(--cyan);letter-spacing:1px;margin-bottom:8px}
-  .org-card b{font-size:13px;line-height:1.55;display:block;color:var(--text)}
-
-  /* ---------- 数据 ---------- */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-  .stat{text-align:center;padding:20px 6px;transition:transform .3s ease,border-color .3s ease}
-  .stat:hover{transform:translateY(-4px);border-color:rgba(0,212,255,.45)}
-  .stat .num{font-size:26px;font-weight:900;color:var(--cyan-soft);font-family:Georgia,serif}
-  .stat .num sup{font-size:14px;color:var(--gold)}
-  .stat .label{font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:1px}
-
-  /* ---------- 分论坛 ---------- */
-  .track-tabs{display:flex;gap:8px;margin-bottom:14px}
-  .track-tab{flex:1;text-align:center;font-size:12px;font-weight:700;letter-spacing:2px;
-    padding:11px 0;border-radius:10px;border:1px solid rgba(255,255,255,.15);color:var(--muted);transition:all .3s ease;background:rgba(255,255,255,.03)}
-  .track-tab.active-a{background:rgba(0,212,255,.15);border-color:var(--cyan);color:var(--cyan)}
-  .track-tab.active-b{background:rgba(201,162,39,.15);border-color:var(--gold);color:var(--gold-light)}
-  .track-tab.active-c{background:rgba(150,120,255,.15);border-color:#9678FF;color:#B9A6FF}
-  .forum-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .forum{font-size:12.5px;line-height:1.5;padding:15px 12px;transition:transform .3s ease,border-color .3s ease}
-  .forum:hover{transform:translateY(-3px);border-color:rgba(0,212,255,.4)}
-  .forum .code{font-size:10px;font-weight:800;letter-spacing:1px;display:block;margin-bottom:5px}
-  .forum.a .code{color:var(--cyan)} .forum.b .code{color:var(--gold)} .forum.c .code{color:#B9A6FF}
-  .forum-title{color:var(--text);font-weight:600}
-
-  /* ---------- 同期会议 ---------- */
-  .meet-card{padding:22px;margin-bottom:12px;position:relative;overflow:hidden;transition:transform .3s ease}
-  .meet-card:hover{transform:translateY(-4px)}
-  .meet-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),var(--cyan))}
-  .meet-card .t1{font-size:17px;font-weight:800;color:var(--gold-light);padding-left:14px}
-  .meet-card .t2{font-size:13px;color:var(--text);margin-top:8px;line-height:1.7;padding-left:14px}
-
-  /* ---------- 主活动（SVG 图标替代 emoji） ---------- */
-  .act-list{display:flex;flex-direction:column;gap:10px}
-  .act{display:flex;align-items:center;gap:14px;padding:16px;transition:transform .3s ease,border-color .3s ease}
-  .act:hover{transform:translateX(4px);border-color:rgba(0,212,255,.4)}
-  .act .ico{
-    width:44px;height:44px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;
-    background:linear-gradient(135deg,rgba(0,212,255,.18),rgba(0,212,255,.04));
-    border:1px solid rgba(0,212,255,.3);
-  }
-  .act .ico svg{width:22px;height:22px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-  .act b{font-size:15px;display:block;color:var(--white)}
-  .act span{font-size:12px;color:var(--muted);display:block;margin-top:3px}
-
-  /* ---------- 嘉宾 ---------- */
-  .speaker-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .speaker{padding:16px 14px;transition:transform .3s ease,border-color .3s ease}
-  .speaker:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.4)}
-  .speaker .name{font-size:15px;font-weight:800;color:var(--cyan-soft)}
-  .speaker .pos{font-size:11px;color:var(--muted);margin-top:6px;line-height:1.55}
-  .speaker .flag{font-size:10px;color:var(--gold-light);display:block;margin-top:5px;letter-spacing:1px}
-
-  /* ---------- 表单 ---------- */
-  .f-row{margin-bottom:14px}
-  .f-row label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;letter-spacing:1px}
-  .f-row input,.f-row select,.f-row textarea{
-    width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);
-    border-radius:10px;color:var(--white);font-size:14px;padding:12px 14px;outline:none;
-    font-family:inherit;box-sizing:border-box;transition:border-color .25s ease,background .25s ease;
-  }
-  .f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--cyan);background:rgba(0,212,255,.06)}
-  .f-row select{appearance:none;-webkit-appearance:none}
-  .f-row select option{background:var(--navy2);color:var(--white)}
-  .f-row textarea{resize:none}
-
-  /* ---------- 弹层 ---------- */
-  .modal{position:fixed;inset:0;background:rgba(4,10,24,.82);display:none;align-items:center;justify-content:center;z-index:99;padding:26px;backdrop-filter:blur(4px)}
-  .modal.show{display:flex}
-  .modal-box{background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid rgba(201,162,39,.4);border-radius:18px;padding:26px;width:100%;max-width:360px;text-align:center;max-height:82vh;overflow:auto}
-  .modal-box h3{font-size:19px;color:var(--gold-light);margin-bottom:8px}
-  .modal-box .ok{font-size:13px;color:var(--cyan-soft);margin-bottom:14px}
-  .modal-box .info{background:rgba(255,255,255,.06);border-radius:10px;padding:12px;font-size:12px;color:var(--text);text-align:left;line-height:1.9;margin-bottom:14px;word-break:break-all}
-  .modal-box .btns{display:flex;gap:10px}
-  .modal-box .btns a,.modal-box .btns button{flex:1;text-decoration:none;font-size:13px;font-weight:700;padding:11px 0;border-radius:10px;border:none;cursor:pointer;letter-spacing:1px}
-  .m-copy{background:rgba(0,212,255,.15);color:var(--cyan);border:1px solid rgba(0,212,255,.4)!important}
-  .m-mail{background:linear-gradient(90deg,var(--gold),var(--gold-light));color:var(--navy)}
-  .m-close{background:rgba(255,255,255,.08);color:var(--muted)}
-
-  /* ---------- 音乐按钮 ---------- */
-  .music-btn{
-    position:fixed;top:16px;right:16px;z-index:60;width:44px;height:44px;border-radius:50%;
-    background:rgba(10,26,54,.72);border:1px solid rgba(0,212,255,.45);color:var(--cyan);
-    display:flex;align-items:center;justify-content:center;cursor:pointer;
-    backdrop-filter:blur(6px);transition:all .3s ease;
-  }
-  .music-btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* ===== 音乐按钮 ===== */
+  .music-btn{position:fixed;top:16px;right:16px;z-index:85;width:42px;height:42px;border-radius:50%;background:rgba(10,26,54,.72);border:1px solid rgba(0,212,255,.45);color:var(--cyan);display:flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(6px)}
+  .music-btn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
   .music-btn.playing{color:var(--gold);border-color:rgba(201,162,39,.55);animation:musicPulse 2s ease-in-out infinite}
   @keyframes musicPulse{0%,100%{box-shadow:0 0 0 0 rgba(0,212,255,.25)}50%{box-shadow:0 0 0 8px rgba(0,212,255,0)}}
 
-  /* ---------- 轮播 ---------- */
-  .carousel{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--card-border);background:rgba(255,255,255,.03)}
-  .car-track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1);touch-action:pan-y}
+  /* ===== 通用 ===== */
+  .sec-tag{display:inline-block;font-size:10px;letter-spacing:3px;color:var(--cyan);border:1px solid rgba(0,212,255,.35);border-radius:20px;padding:4px 12px;margin-bottom:10px}
+  h2{font-size:24px;font-weight:800;letter-spacing:1px;line-height:1.3}
+  h2 .en{display:block;font-size:10px;font-weight:500;color:var(--muted);letter-spacing:2px;margin-top:4px}
+  .gold-line{width:40px;height:3px;background:linear-gradient(90deg,var(--gold),transparent);border-radius:2px;margin:10px 0 14px}
+  .card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:var(--r);padding:14px}
+  .ani{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease}
+  .page.active .ani{opacity:1;transform:none}
+  .page.active .ani.d1{transition-delay:.08s}.page.active .ani.d2{transition-delay:.16s}.page.active .ani.d3{transition-delay:.24s}
+  .page.active .ani.d4{transition-delay:.32s}.page.active .ani.d5{transition-delay:.4s}
+
+  /* ===== P1 封面 ===== */
+  .p1{background:linear-gradient(rgba(10,26,54,.55),rgba(10,26,54,.85)),url('hero-bg.jpg') center 30%/cover no-repeat;text-align:center}
+  .p1::after{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px;opacity:.5}
+  .p1-inner{position:relative;z-index:2}
+  .p1 .logo{width:76px;height:76px;margin:0 auto 18px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--navy3),var(--navy));border:1.5px solid rgba(201,162,39,.55);box-shadow:0 12px 30px rgba(0,0,0,.4)}
+  .p1 .logo span{font-family:Georgia,serif;font-weight:bold;font-size:29px;color:var(--gold)}
+  .p1 .kicker{font-size:11px;letter-spacing:5px;color:var(--cyan-soft);margin-bottom:10px}
+  .p1 h1{font-size:31px;font-weight:900;line-height:1.32;letter-spacing:2px}
+  .p1 h1 .sub{display:block;font-size:13px;font-weight:600;color:var(--gold-light);letter-spacing:4px;margin-top:8px}
+  .p1 .theme{margin:16px auto 0;max-width:330px;font-size:13px;color:var(--text);letter-spacing:2px;line-height:1.9;border-top:1px solid rgba(255,255,255,.15);border-bottom:1px solid rgba(255,255,255,.15);padding:10px 14px}
+  .p1 .meta{margin-top:16px;display:flex;gap:28px;justify-content:center}
+  .p1 .meta div{font-size:11px;color:var(--muted)}
+  .p1 .meta b{display:block;font-size:15px;color:var(--white);margin-top:3px}
+  .cta{display:inline-block;text-decoration:none;color:var(--navy);font-size:14px;font-weight:700;letter-spacing:2px;background:linear-gradient(90deg,var(--cyan),var(--cyan-soft));padding:13px 40px;border-radius:40px;box-shadow:0 8px 22px rgba(0,212,255,.28)}
+  .cta.gold{background:linear-gradient(90deg,var(--gold),var(--gold-light));box-shadow:0 8px 22px rgba(201,162,39,.28)}
+  .p1 .cta-row{margin-top:22px}
+  .p1 .hint{margin-top:22px;font-size:10px;color:rgba(255,255,255,.4);letter-spacing:3px;animation:bounce 1.7s infinite}
+  @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+
+  /* ===== P2 关于 ===== */
+  .intro-text{font-size:13.5px;line-height:1.85;color:var(--text);text-align:justify}
+  .intro-text .hl{color:var(--cyan);font-weight:600}
+  .org-row{display:flex;gap:8px;margin-top:16px}
+  .org-card{flex:1;text-align:center;padding:14px 8px}
+  .org-card .role{font-size:10px;color:var(--cyan);letter-spacing:1px;margin-bottom:6px}
+  .org-card b{font-size:11.5px;line-height:1.5;display:block;color:var(--text)}
+
+  /* ===== P3 数据+分论坛 ===== */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+  .stat{text-align:center;padding:14px 4px}
+  .stat .num{font-size:22px;font-weight:900;color:var(--cyan-soft);font-family:Georgia,serif}
+  .stat .num sup{font-size:12px;color:var(--gold)}
+  .stat .label{font-size:10px;color:var(--muted);margin-top:4px}
+  .track-tabs{display:flex;gap:6px;margin-bottom:8px}
+  .track-tab{flex:1;text-align:center;font-size:11px;font-weight:700;letter-spacing:1px;padding:8px 0;border-radius:8px;border:1px solid rgba(255,255,255,.15);color:var(--muted);transition:all .3s}
+  .track-tab.active-a{background:rgba(0,212,255,.15);border-color:var(--cyan);color:var(--cyan)}
+  .track-tab.active-b{background:rgba(201,162,39,.15);border-color:var(--gold);color:var(--gold-light)}
+  .track-tab.active-c{background:rgba(150,120,255,.15);border-color:#9678FF;color:#B9A6FF}
+  .forum-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .forum{font-size:10px;line-height:1.4;padding:9px 6px;text-align:center}
+  .forum .code{font-size:9px;font-weight:800;display:block;margin-bottom:2px}
+  .forum.a .code{color:var(--cyan)} .forum.b .code{color:var(--gold)} .forum.c .code{color:#B9A6FF}
+  .forum-title{color:var(--text)}
+
+  /* ===== P4 亮点 ===== */
+  .act-list{display:flex;flex-direction:column;gap:8px}
+  .act{display:flex;align-items:center;gap:12px;padding:12px 14px}
+  .act .ico{width:38px;height:38px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(0,212,255,.18),rgba(0,212,255,.04));border:1px solid rgba(0,212,255,.3)}
+  .act .ico svg{width:19px;height:19px;stroke:var(--cyan);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .act b{font-size:13.5px;display:block}
+  .act span{font-size:11px;color:var(--muted);display:block;margin-top:2px}
+
+  /* ===== P5 轮播 ===== */
+  .carousel{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--card-border)}
+  .car-track{display:flex;transition:transform .45s cubic-bezier(.4,0,.2,1)}
   .car-slide{flex:0 0 100%;position:relative}
   .car-slide img{width:100%;display:block;aspect-ratio:3/4;object-fit:cover}
-  .car-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;
-    background:linear-gradient(transparent,rgba(10,26,54,.9));font-size:14px;font-weight:700;letter-spacing:2px;color:var(--white);text-align:left}
-  .car-cap small{display:block;font-size:11px;font-weight:400;color:var(--cyan-soft);letter-spacing:1px;margin-top:3px}
-  .car-dots{position:absolute;bottom:10px;right:14px;display:flex;gap:6px;z-index:2}
-  .car-dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .3s ease}
-  .car-dots i.on{background:var(--cyan);width:18px;border-radius:4px}
+  .car-cap{position:absolute;left:0;right:0;bottom:0;padding:32px 14px 12px;background:linear-gradient(transparent,rgba(10,26,54,.9));font-size:14px;font-weight:700;letter-spacing:2px}
+  .car-cap small{display:block;font-size:10px;font-weight:400;color:var(--cyan-soft);margin-top:2px}
+  .car-dots{position:absolute;bottom:8px;right:12px;display:flex;gap:5px;z-index:2}
+  .car-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.4);transition:all .3s}
+  .car-dots i.on{background:var(--cyan);width:16px;border-radius:4px}
 
-  /* ---------- 视频区 ---------- */
+  /* ===== P6 视频 ===== */
   .video-box{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--card-border)}
   .video-box video{width:100%;display:block;aspect-ratio:16/9;object-fit:cover;background:var(--navy2)}
-  .video-cap{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(255,255,255,.04);font-size:12px;color:var(--muted)}
-  .video-cap b{color:var(--cyan-soft);font-size:13px;letter-spacing:1px}
+  .video-cap{padding:10px 14px;background:rgba(255,255,255,.04);font-size:11px;color:var(--muted);line-height:1.6}
+  .video-cap b{color:var(--cyan-soft);font-size:13px}
 
-  /* ---------- CTA / 页脚 ---------- */
-  .cta-section{text-align:center;padding:72px 22px}
-  .cta-section h2{font-size:24px}
-  .cta-note{font-size:12px;color:var(--muted);margin-top:16px;line-height:1.9}
-  footer{padding:34px 22px 44px;text-align:center;border-top:1px solid rgba(255,255,255,.08)}
-  footer .org{font-size:12px;color:var(--muted);line-height:2}
-  footer .copy{font-size:11px;color:rgba(255,255,255,.3);margin-top:12px}
+  /* ===== P7 嘉宾 ===== */
+  .speaker-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .speaker{padding:12px}
+  .speaker .name{font-size:13.5px;font-weight:800;color:var(--cyan-soft)}
+  .speaker .pos{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+  .speaker .flag{font-size:9px;color:var(--gold-light);display:block;margin-top:3px}
+
+  /* ===== P8 报名 ===== */
+  .f-row{margin-bottom:9px}
+  .f-row label{display:block;font-size:10px;color:var(--muted);margin-bottom:3px}
+  .f-row input,.f-row select,.f-row textarea{width:100%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:8px;color:var(--white);font-size:12px;padding:8px 10px;outline:none;font-family:inherit;box-sizing:border-box}
+  .f-row input:focus,.f-row select:focus,.f-row textarea:focus{border-color:var(--cyan)}
+  .f-row select{appearance:none;-webkit-appearance:none}
+  .f-row select option{background:var(--navy2);color:var(--white)}
+  .f-row textarea{resize:none}
+  .submit-btn{width:100%;border:none;cursor:pointer;text-align:center}
+  .wechat-row{display:flex;gap:12px;align-items:center;margin-top:12px}
+  .wechat-row img{width:86px;height:86px;border-radius:10px}
+  .wechat-row .wc-t{font-size:11px;color:var(--cyan-soft);line-height:1.6}
+  .wechat-row .wc-t small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+
+  /* ===== P9 尾页 ===== */
+  .p9{text-align:center}
+  .p9 .big{font-size:26px;font-weight:900;line-height:1.5;letter-spacing:2px}
+  .p9 .gold-line{margin:12px auto}
+  .p9 .cta-row{margin-top:22px}
+  .p9 .note{font-size:11px;color:var(--muted);margin-top:16px;line-height:1.9}
+  .p9 .copy{font-size:9.5px;color:rgba(255,255,255,.3);margin-top:14px}
+
+  /* ===== 弹层 ===== */
+  .modal{position:fixed;inset:0;background:rgba(4,10,24,.85);display:none;align-items:center;justify-content:center;z-index:99;padding:26px;backdrop-filter:blur(4px)}
+  .modal.show{display:flex}
+  .modal-box{background:linear-gradient(160deg,var(--navy2),var(--navy));border:1px solid rgba(201,162,39,.4);border-radius:18px;padding:24px;width:100%;max-width:340px;text-align:center;max-height:82vh;overflow:auto}
+  .modal-box h3{font-size:18px;color:var(--gold-light);margin-bottom:6px}
+  .modal-box .ok{font-size:12px;color:var(--cyan-soft);margin-bottom:12px}
+  .modal-box .info{background:rgba(255,255,255,.06);border-radius:10px;padding:10px;font-size:11px;color:var(--text);text-align:left;line-height:1.8;margin-bottom:12px;word-break:break-all}
+  .modal-box .btns{display:flex;gap:8px}
+  .modal-box .btns a,.modal-box .btns button{flex:1;text-decoration:none;font-size:12px;font-weight:700;padding:10px 0;border-radius:10px;border:none;cursor:pointer;letter-spacing:1px}
+  .m-copy{background:rgba(0,212,255,.15);color:var(--cyan);border:1px solid rgba(0,212,255,.4)!important}
+  .m-mail{background:linear-gradient(90deg,var(--gold),var(--gold-light));color:var(--navy)}
+  .m-close{background:rgba(255,255,255,.08);color:var(--muted)}
 </style>
 </head>
 <body>
 
-<!-- 背景音乐开关 -->
 <button class="music-btn" id="musicBtn" onclick="toggleMusic()" aria-label="背景音乐开关">
   <svg viewBox="0 0 24 24"><path d="M9 18V6l10-2v12"/><circle cx="7" cy="18" r="2.6"/><circle cx="17" cy="16" r="2.6"/></svg>
 </button>
 <audio id="bgm" src="bgm.mp3" loop preload="none"></audio>
 
-<!-- ========== HERO ========== -->
-<section class="hero">
-  <div class="particles" id="particles"></div>
-  <div class="hero-inner">
-    <div class="hero-logo"><span>BID</span></div>
-    <div class="kicker">BID · 2026 · SHANGHAI</div>
-    <h1>生物医药产业发展大会<span class="sub">The Biopharm Industry Development Congress 2026</span></h1>
-    <div class="theme">融合全球视野 · 推动产业创新<br>Integrating Global Vision, Driving Industrial Innovation</div>
-    <div class="meta">
-      <div>时间<b>2026.11.19 — 21</b></div>
-      <div>地点<b>中国 · 上海</b></div>
-    </div>
-    <div style="margin-top:32px">
-      <a class="cta" href="https://www.gala-tech.cn/bioexpo2026/default.asp">立即报名 →</a>
-      <a class="cta-ghost" href="#register">在线登记</a>
-    </div>
-    <div class="scroll-hint">▼ 向下滑动查看大会详情</div>
-  </div>
-</section>
+<div class="dots" id="dots"></div>
+<div class="pagenum"><b id="curPage">1</b> / <span id="totalPage">9</span></div>
 
-<!-- ========== 大会简介 ========== -->
-<section class="intro">
-  <div class="wrap">
-    <span class="sec-tag">ABOUT</span>
-    <h2>关于大会<span class="en">Introduction of the Conference</span></h2>
-    <div class="gold-line"></div>
-    <p class="reveal">生物医药始终站在全球科学、医学与商业创新的最前沿——从基因编辑、精准医疗到细胞治疗与新型治疗模式，正以空前速度重塑医疗版图。2026 生物医药产业发展大会（BID-2026）将于 <span class="hl">2026 年 11 月 19-21 日</span> 在中国上海举办，汇聚全球思想领袖的主题演讲、平行论坛、圆桌讨论、成果展览与海报展示，打造生物医药领域最具影响力的思想高地与合作平台。</p>
-  </div>
-</section>
+<div id="pages">
 
-<!-- ========== 组织架构 ========== -->
-<section>
-  <div class="wrap">
-    <span class="sec-tag">ORGANIZERS</span>
-    <h2>组织架构<span class="en">Organization Structure</span></h2>
-    <div class="gold-line"></div>
-    <div class="org-grid">
-      <div class="card org-card reveal"><div class="role">学术指导</div><b>中国生物工程学会<br>Chinese Society of Biotechnology</b></div>
-      <div class="card org-card reveal"><div class="role">主办单位</div><b>深圳国际人才交流中心<br>Shenzhen Center for International Exchange of Personnel</b></div>
-      <div class="card org-card reveal"><div class="role">承办单位</div><b>BIT Convention Inc.<br>百奥泰会展</b></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== 核心数据 ========== -->
-<section>
-  <div class="wrap">
-    <div class="stats">
-      <div class="card stat reveal"><div class="num" data-count="66">0</div><div class="label">演讲嘉宾</div></div>
-      <div class="card stat reveal"><div class="num" data-count="18">0</div><div class="label">专业分论坛</div></div>
-      <div class="card stat reveal"><div class="num" data-count="200">0<sup>+</sup></div><div class="label">参会规模</div></div>
-      <div class="card stat reveal"><div class="num" data-count="30">0<sup>+</sup></div><div class="label">国家地区</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== 分论坛 ========== -->
-<section>
-  <div class="wrap">
-    <span class="sec-tag">PROGRAM</span>
-    <h2>18 大分论坛<span class="en">Scientific Forums</span></h2>
-    <div class="gold-line"></div>
-    <div class="track-tabs reveal">
-      <div class="track-tab active-a" onclick="switchTrack('a')">A · 生物医药</div>
-      <div class="track-tab active-b" onclick="switchTrack('b')">B · 前沿疗法</div>
-      <div class="track-tab active-c" onclick="switchTrack('c')">C · 医疗器械</div>
-    </div>
-    <div class="forum-grid" id="forumA" style="display:grid">
-      <div class="card forum a reveal"><span class="code">A1</span><span class="forum-title">干细胞技术<br>Stem Cell Technology</span></div>
-      <div class="card forum a reveal"><span class="code">A2</span><span class="forum-title">分子细胞生物学<br>Mol. &amp; Cell. Biology</span></div>
-      <div class="card forum a reveal"><span class="code">A3</span><span class="forum-title">免疫治疗<br>Immunotherapy</span></div>
-      <div class="card forum a reveal"><span class="code">A4</span><span class="forum-title">测序与基因编辑<br>NGS &amp; Genome Editing</span></div>
-      <div class="card forum a reveal"><span class="code">A5</span><span class="forum-title">合成生物学<br>Synthetic Biology</span></div>
-      <div class="card forum a reveal"><span class="code">A6</span><span class="forum-title">生物分析与自动化<br>Bioanalysis &amp; Automation</span></div>
-    </div>
-    <div class="forum-grid" id="forumB" style="display:none">
-      <div class="card forum b reveal"><span class="code">B1</span><span class="forum-title">生物信息与数字医疗<br>Bio-IT &amp; Digital Health</span></div>
-      <div class="card forum b reveal"><span class="code">B2</span><span class="forum-title">抗衰老与长寿<br>Senolytics &amp; Longevity</span></div>
-      <div class="card forum b reveal"><span class="code">B3</span><span class="forum-title">组织工程<br>Tissue Engineering</span></div>
-      <div class="card forum b reveal"><span class="code">B4</span><span class="forum-title">细胞技术与治疗<br>Cell Technology &amp; Therapy</span></div>
-      <div class="card forum b reveal"><span class="code">B5</span><span class="forum-title">基因治疗<br>Gene Therapy</span></div>
-      <div class="card forum b reveal"><span class="code">B6</span><span class="forum-title">抗体与疫苗技术<br>Antibody &amp; Vaccine Tech</span></div>
-    </div>
-    <div class="forum-grid" id="forumC" style="display:none">
-      <div class="card forum c reveal"><span class="code">C1</span><span class="forum-title">医学影像技术<br>Medical Imaging</span></div>
-      <div class="card forum c reveal"><span class="code">C2</span><span class="forum-title">美容产品<br>Beauty Products</span></div>
-      <div class="card forum c reveal"><span class="code">C3</span><span class="forum-title">美容科技创新<br>Beauty Tech</span></div>
-      <div class="card forum c reveal"><span class="code">C4</span><span class="forum-title">新兴医疗技术<br>New Medical Technology</span></div>
-      <div class="card forum c reveal"><span class="code">C5</span><span class="forum-title">医疗器械<br>Medical Devices</span></div>
-      <div class="card forum c reveal"><span class="code">C6</span><span class="forum-title">实验室设备<br>Lab Equipment</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== 同期会议 ========== -->
-<section>
-  <div class="wrap">
-    <span class="sec-tag">PARALLEL</span>
-    <h2>同期卫星会议<span class="en">Parallel Meetings</span></h2>
-    <div class="gold-line"></div>
-    <div class="meet-card card reveal">
-      <div class="t1">The 18th Annual World Cancer Congress · WCC 2026</div>
-      <div class="t2">第 18 届世界癌症大会——聚焦癌症研究新视野、精准诊疗与下一代抗癌药物发现</div>
-    </div>
-    <div class="meet-card card reveal">
-      <div class="t1">The 16th Annual World Congress of Neurotalk · NT 2026</div>
-      <div class="t2">第 16 届神经科技大会——神经科学前沿、脑科学诊断技术与下一代神经治疗</div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== 大会亮点（SVG 图标） ========== -->
-<section>
-  <div class="wrap">
-    <span class="sec-tag">HIGHLIGHTS</span>
-    <h2>大会亮点<span class="en">Main Activities</span></h2>
-    <div class="gold-line"></div>
-    <div class="act-list">
-      <div class="card act reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 10h16v2H4z"/><path d="M12 12v6"/><path d="M9 18h6"/><rect x="6" y="4" width="12" height="6" rx="1"/></svg></div>
-        <div><b>主旨论坛 Keynote Forum</b><span>全球思想领袖主旨报告</span></div>
+  <!-- P1 封面 -->
+  <section class="page p1">
+    <div class="page-inner p1-inner">
+      <div class="logo ani"><span>BID</span></div>
+      <div class="kicker ani d1">BID · 2026 · SHANGHAI</div>
+      <h1 class="ani d1">生物医药产业发展大会<span class="sub">The Biopharm Industry Development Congress 2026</span></h1>
+      <div class="theme ani d2">融合全球视野 · 推动产业创新</div>
+      <div class="meta ani d3">
+        <div>时间<b>2026.11.19 — 21</b></div>
+        <div>地点<b>中国 · 上海</b></div>
       </div>
-      <div class="card act reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2"/><circle cx="16" cy="12" r="3.2"/><path d="M8 12h8"/></svg></div>
-        <div><b>项目与投资对接会</b><span>Project &amp; Investment Matchmaking</span></div>
+      <div class="cta-row ani d4">
+        <a class="cta" href="https://www.gala-tech.cn/bioexpo2026/default.asp">立即报名 →</a>
+        <a class="cta gold" href="javascript:go(7)">在线登记</a>
       </div>
-      <div class="card act reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 4H8z"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v4"/><path d="M9 20h6"/></svg></div>
-        <div><b>欢迎晚宴 Welcome Banquet</b><span>高端社交与深度交流</span></div>
-      </div>
-      <div class="card act reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V9l6-5 6 5v12"/><path d="M9 21v-6h6v6"/><path d="M4 13h16"/></svg></div>
-        <div><b>产业园区考察</b><span>Field Trip to Industrial Parks</span></div>
-      </div>
-      <div class="card act reveal">
-        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="12" rx="2"/><path d="M16 11l5-3v10l-5-3"/></svg></div>
-        <div><b>媒体专访 Interview</b><span>与权威媒体面对面</span></div>
+      <div class="hint ani d5">↑ 上滑进入大会详情</div>
+    </div>
+  </section>
+
+  <!-- P2 关于 -->
+  <section class="page">
+    <div class="page-inner">
+      <span class="sec-tag ani">ABOUT</span>
+      <h2 class="ani d1">关于大会<span class="en">Introduction</span></h2>
+      <div class="gold-line ani d1"></div>
+      <p class="intro-text ani d2">生物医药始终站在全球科学、医学与商业创新的最前沿——从基因编辑、精准医疗到细胞治疗，正以空前速度重塑医疗版图。BID-2026 将于 <span class="hl">2026.11.19-21</span> 在上海举办，汇聚全球思想领袖，打造最具影响力的生物医药合作平台。</p>
+      <div class="org-row">
+        <div class="card org-card ani d3"><div class="role">学术指导</div><b>中国生物工程学会<br>Chinese Society of Biotechnology</b></div>
+        <div class="card org-card ani d4"><div class="role">主办</div><b>深圳国际人才交流中心<br>Shenzhen Center for Int'l Personnel Exchange</b></div>
+        <div class="card org-card ani d5"><div class="role">承办</div><b>BIT Convention Inc.<br>百奥泰会展</b></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ========== 精彩视界（AI 视觉轮播） ========== -->
-<section>
-  <div class="wrap">
-    <span class="sec-tag">VISUAL</span>
-    <h2>精彩视界<span class="en">Conference Vision</span></h2>
-    <div class="gold-line"></div>
-    <div class="carousel reveal" id="carousel">
-      <div class="car-track" id="carTrack">
-        <div class="car-slide"><img src="slide-immuno.jpg" alt="免疫治疗"><div class="car-cap">免疫治疗 · 抗体与细胞疗法<small>Immunotherapy &amp; Cell Therapy</small></div></div>
-        <div class="car-slide"><img src="slide-neuro.jpg" alt="神经科学"><div class="car-cap">神经科学 · 脑与智能<small>Neuroscience &amp; Brain</small></div></div>
-        <div class="car-slide"><img src="hero-bg.jpg" alt="生物医药"><div class="car-cap">生物医药 · 产业创新<small>Biopharm Industry Innovation</small></div></div>
+  <!-- P3 数据+分论坛 -->
+  <section class="page">
+    <div class="page-inner">
+      <span class="sec-tag ani">PROGRAM</span>
+      <h2 class="ani d1">大会规模与分论坛<span class="en">Scale &amp; Forums</span></h2>
+      <div class="gold-line ani d1"></div>
+      <div class="stats ani d2">
+        <div class="card stat"><div class="num">66</div><div class="label">演讲嘉宾</div></div>
+        <div class="card stat"><div class="num">18</div><div class="label">分论坛</div></div>
+        <div class="card stat"><div class="num">200<sup>+</sup></div><div class="label">参会规模</div></div>
+        <div class="card stat"><div class="num">30<sup>+</sup></div><div class="label">国家地区</div></div>
       </div>
-      <div class="car-dots" id="carDots"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== 大会宣传片（AI 动态视觉） ========== -->
-<section>
-  <div class="wrap">
-    <span class="sec-tag">FILM</span>
-    <h2>大会宣传片<span class="en">Conference Film</span></h2>
-    <div class="gold-line"></div>
-    <div class="video-box reveal">
-      <video src="video-promo.mp4" muted autoplay loop playsinline poster="hero-bg.jpg"></video>
-      <div class="video-cap">
-        <b>大会宣传片 · BID 2026</b>
-        <span>AI 生成动态视觉 + 片头标题 + 英文配音（静音循环，点右上角音乐按钮配乐）</span>
+      <div class="track-tabs ani d3">
+        <div class="track-tab active-a" onclick="switchTrack('a')">A 生物医药</div>
+        <div class="track-tab active-b" onclick="switchTrack('b')">B 前沿疗法</div>
+        <div class="track-tab active-c" onclick="switchTrack('c')">C 医疗器械</div>
+      </div>
+      <div class="forum-grid ani d3" id="forumA" style="display:grid">
+        <div class="card forum a"><span class="code">A1</span><span class="forum-title">干细胞</span></div>
+        <div class="card forum a"><span class="code">A2</span><span class="forum-title">分子细胞</span></div>
+        <div class="card forum a"><span class="code">A3</span><span class="forum-title">免疫治疗</span></div>
+        <div class="card forum a"><span class="code">A4</span><span class="forum-title">测序编辑</span></div>
+        <div class="card forum a"><span class="code">A5</span><span class="forum-title">合成生物</span></div>
+        <div class="card forum a"><span class="code">A6</span><span class="forum-title">生物分析</span></div>
+      </div>
+      <div class="forum-grid ani d3" id="forumB" style="display:none">
+        <div class="card forum b"><span class="code">B1</span><span class="forum-title">数字医疗</span></div>
+        <div class="card forum b"><span class="code">B2</span><span class="forum-title">抗衰老</span></div>
+        <div class="card forum b"><span class="code">B3</span><span class="forum-title">组织工程</span></div>
+        <div class="card forum b"><span class="code">B4</span><span class="forum-title">细胞治疗</span></div>
+        <div class="card forum b"><span class="code">B5</span><span class="forum-title">基因治疗</span></div>
+        <div class="card forum b"><span class="code">B6</span><span class="forum-title">抗体疫苗</span></div>
+      </div>
+      <div class="forum-grid ani d3" id="forumC" style="display:none">
+        <div class="card forum c"><span class="code">C1</span><span class="forum-title">医学影像</span></div>
+        <div class="card forum c"><span class="code">C2</span><span class="forum-title">美容产品</span></div>
+        <div class="card forum c"><span class="code">C3</span><span class="forum-title">美容科技</span></div>
+        <div class="card forum c"><span class="code">C4</span><span class="forum-title">新兴医疗</span></div>
+        <div class="card forum c"><span class="code">C5</span><span class="forum-title">医疗器械</span></div>
+        <div class="card forum c"><span class="code">C6</span><span class="forum-title">实验室设备</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ========== 嘉宾 ========== -->
-<section>
-  <div class="wrap">
-    <span class="sec-tag">SPEAKERS</span>
-    <h2>演讲嘉宾代表<span class="en">Distinguished Speakers</span></h2>
-    <div class="gold-line"></div>
-    <div class="speaker-grid">
-      <div class="card speaker reveal"><div class="name">Pierre Miossec</div><div class="pos">Professor, University of Lyon 1, France</div><div class="flag">法国国家医学科学院院士</div></div>
-      <div class="card speaker reveal"><div class="name">Mark Emalfarb</div><div class="pos">Founder &amp; CEO, Dyadic International, USA</div><div class="flag">美国</div></div>
-      <div class="card speaker reveal"><div class="name">David M. Evans</div><div class="pos">Co-founder, Sirnaomics, USA</div><div class="flag">美国</div></div>
-      <div class="card speaker reveal"><div class="name">Min Zhuo</div><div class="pos">Professor, University of Toronto</div><div class="flag">加拿大皇家学会会士</div></div>
-      <div class="card speaker reveal"><div class="name">Danyi Wen</div><div class="pos">Founder, President &amp; CEO, Shanghai LIDE Biotech</div><div class="flag">上海立迪生物</div></div>
-      <div class="card speaker reveal"><div class="name">Hongyan Xu</div><div class="pos">President &amp; Chairman, GL Peptide, China</div><div class="flag">中国</div></div>
-      <div class="card speaker reveal"><div class="name">Jiankang Liu</div><div class="pos">Professor, Xi'an Jiaotong University</div><div class="flag">欧洲科学与艺术院院士</div></div>
-      <div class="card speaker reveal"><div class="name">Aernout Van Haarst</div><div class="pos">Senior Director of Scientific Affairs, Celerion, USA</div><div class="flag">美国</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== 报名登记 ========== -->
-<section id="register">
-  <div class="wrap">
-    <span class="sec-tag">REGISTER NOW</span>
-    <h2>报名登记<span class="en">Online Registration</span></h2>
-    <div class="gold-line"></div>
-    <form id="regForm" class="card reveal" style="padding:22px" onsubmit="return submitReg(event)">
-      <div class="f-row"><label>姓名 *</label><input type="text" id="f-name" placeholder="请输入姓名" required></div>
-      <div class="f-row"><label>单位 *</label><input type="text" id="f-org" placeholder="请输入工作单位" required></div>
-      <div class="f-row"><label>职务</label><input type="text" id="f-title" placeholder="教授 / CEO / 总监 ..."></div>
-      <div class="f-row"><label>邮箱 *</label><input type="email" id="f-email" placeholder="name@company.com" required></div>
-      <div class="f-row"><label>手机 / 微信</label><input type="text" id="f-phone" placeholder="便于会务组联系"></div>
-      <div class="f-row"><label>参会意向</label>
-        <select id="f-type">
-          <option value="全程参会">全程参会</option>
-          <option value="仅参加主旨论坛">仅参加主旨论坛</option>
-          <option value="分论坛演讲/报告">分论坛演讲/报告</option>
-          <option value="展览/展位">展览/展位</option>
-          <option value="赞助合作">赞助合作</option>
-          <option value="其他咨询">其他咨询</option>
-        </select>
+  <!-- P4 亮点 -->
+  <section class="page">
+    <div class="page-inner">
+      <span class="sec-tag ani">HIGHLIGHTS</span>
+      <h2 class="ani d1">大会亮点<span class="en">Main Activities</span></h2>
+      <div class="gold-line ani d1"></div>
+      <div class="act-list">
+        <div class="card act ani d2"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 10h16v2H4z"/><path d="M12 12v6"/><path d="M9 18h6"/><rect x="6" y="4" width="12" height="6" rx="1"/></svg></div><div><b>主旨论坛 Keynote Forum</b><span>全球思想领袖主旨报告</span></div></div>
+        <div class="card act ani d3"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3.2"/><circle cx="16" cy="12" r="3.2"/><path d="M8 12h8"/></svg></div><div><b>项目与投资对接会</b><span>Project &amp; Investment Matchmaking</span></div></div>
+        <div class="card act ani d4"><div class="ico"><svg viewBox="0 0 24 24"><path d="M9 4h6l1 4H8z"/><path d="M7 8h10v3a5 5 0 0 1-10 0z"/><path d="M12 16v4"/><path d="M9 20h6"/></svg></div><div><b>欢迎晚宴 Welcome Banquet</b><span>高端社交与深度交流</span></div></div>
+        <div class="card act ani d5"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 21V9l6-5 6 5v12"/><path d="M9 21v-6h6v6"/><path d="M4 13h16"/></svg></div><div><b>产业园区考察</b><span>Field Trip to Industrial Parks</span></div></div>
       </div>
-      <div class="f-row"><label>留言</label><textarea id="f-msg" rows="3" placeholder="其他需求或问题（选填）"></textarea></div>
-      <button type="submit" class="cta gold" style="width:100%;text-align:center;border:none;cursor:pointer">提交报名信息 →</button>
-      <div style="font-size:11px;color:var(--muted);text-align:center;margin-top:10px">提交后请添加下方微信确认报名，会务组将在 1-2 个工作日内与您联系</div>
-    </form>
-  </div>
-</section>
-
-<!-- ========== 微信咨询 ========== -->
-<section>
-  <div class="wrap" style="text-align:center">
-    <span class="sec-tag">WECHAT</span>
-    <h2>微信咨询<span class="en">Contact via WeChat</span></h2>
-    <div class="gold-line" style="margin-left:auto;margin-right:auto"></div>
-    <div class="card reveal" style="display:inline-block;padding:24px 34px">
-      <img src="wechat-qr.jpg" alt="大会微信二维码" style="width:190px;height:190px;border-radius:12px;display:block">
-      <div style="font-size:13px;color:var(--cyan-soft);margin-top:14px;letter-spacing:1px">扫码添加大会客服微信</div>
-      <div style="font-size:11px;color:var(--muted);margin-top:6px">备注"BID2026+姓名"快速通过</div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ========== CTA ========== -->
-<section class="cta-section">
-  <div class="wrap">
-    <span class="sec-tag">REGISTER</span>
-    <h2>与全球生物医药力量同行</h2>
-    <div class="gold-line" style="margin-left:auto;margin-right:auto"></div>
-    <p style="font-size:14px;color:var(--text);line-height:1.9">200+ 专家学者 · 企业家 · 投资人<br>齐聚上海，解码生物医药产业化破局之路</p>
-    <div style="margin-top:28px">
-      <a class="cta gold" href="https://www.gala-tech.cn/bioexpo2026/default.asp">立即报名 →</a>
-      <a class="cta-ghost" href="https://www.gala-tech.cn/bioexpo2026en/default.asp">English Site</a>
+  <!-- P5 轮播 -->
+  <section class="page">
+    <div class="page-inner">
+      <span class="sec-tag ani">VISUAL</span>
+      <h2 class="ani d1">精彩视界<span class="en">Conference Vision</span></h2>
+      <div class="gold-line ani d1"></div>
+      <div class="carousel ani d2" id="carousel">
+        <div class="car-track" id="carTrack">
+          <div class="car-slide"><img src="slide-immuno.jpg" alt="免疫治疗"><div class="car-cap">免疫治疗 · 抗体与细胞疗法<small>Immunotherapy &amp; Cell Therapy</small></div></div>
+          <div class="car-slide"><img src="slide-neuro.jpg" alt="神经科学"><div class="car-cap">神经科学 · 脑与智能<small>Neuroscience &amp; Brain</small></div></div>
+          <div class="car-slide"><img src="hero-bg.jpg" alt="生物医药"><div class="car-cap">生物医药 · 产业创新<small>Biopharm Industry Innovation</small></div></div>
+        </div>
+        <div class="car-dots" id="carDots"></div>
+      </div>
     </div>
-    <div class="cta-note">更多会议信息请访问大会官网<br>https://www.gala-tech.cn/bioexpo2026/</div>
-  </div>
-</section>
+  </section>
 
-<!-- ========== 页脚 ========== -->
-<footer>
-  <div class="org">
-    The Biopharm Industry Development Congress 2026<br>
-    学术指导：中国生物工程学会 ｜ 主办：深圳国际人才交流中心 ｜ 承办：BIT Convention Inc.
-  </div>
-  <div class="copy">© 2017-2026 BIT Convention Inc. All Rights Reserved.</div>
-</footer>
+  <!-- P6 宣传片 -->
+  <section class="page">
+    <div class="page-inner">
+      <span class="sec-tag ani">FILM</span>
+      <h2 class="ani d1">大会宣传片<span class="en">Conference Film</span></h2>
+      <div class="gold-line ani d1"></div>
+      <div class="video-box ani d2">
+        <video src="video-promo.mp4" muted autoplay loop playsinline poster="hero-bg.jpg"></video>
+        <div class="video-cap"><b>BID 2026 · SHANGHAI</b><br>AI 生成动态视觉 + 片头标题 + 英文配音</div>
+      </div>
+    </div>
+  </section>
 
-<!-- ========== 报名结果弹层 ========== -->
+  <!-- P7 嘉宾 -->
+  <section class="page">
+    <div class="page-inner">
+      <span class="sec-tag ani">SPEAKERS</span>
+      <h2 class="ani d1">演讲嘉宾代表<span class="en">Distinguished Speakers</span></h2>
+      <div class="gold-line ani d1"></div>
+      <div class="speaker-grid">
+        <div class="card speaker ani d2"><div class="name">Pierre Miossec</div><div class="pos">University of Lyon 1, France</div><div class="flag">法国国家医学科学院院士</div></div>
+        <div class="card speaker ani d3"><div class="name">Mark Emalfarb</div><div class="pos">Founder &amp; CEO, Dyadic Int'l, USA</div><div class="flag">美国</div></div>
+        <div class="card speaker ani d4"><div class="name">David M. Evans</div><div class="pos">Co-founder, Sirnaomics, USA</div><div class="flag">美国</div></div>
+        <div class="card speaker ani d5"><div class="name">Min Zhuo</div><div class="pos">University of Toronto</div><div class="flag">加拿大皇家学会会士</div></div>
+        <div class="card speaker ani d2"><div class="name">Danyi Wen</div><div class="pos">Founder &amp; CEO, Shanghai LIDE Biotech</div><div class="flag">上海立迪生物</div></div>
+        <div class="card speaker ani d3"><div class="name">Hongyan Xu</div><div class="pos">President, GL Peptide, China</div><div class="flag">中国</div></div>
+        <div class="card speaker ani d4"><div class="name">Jiankang Liu</div><div class="pos">Xi'an Jiaotong University</div><div class="flag">欧洲科学与艺术院院士</div></div>
+        <div class="card speaker ani d5"><div class="name">Aernout Van Haarst</div><div class="pos">Sr Director, Celerion, USA</div><div class="flag">美国</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P8 报名 -->
+  <section class="page">
+    <div class="page-inner">
+      <span class="sec-tag ani">REGISTER</span>
+      <h2 class="ani d1">报名登记<span class="en">Online Registration</span></h2>
+      <div class="gold-line ani d1"></div>
+      <form id="regForm" onsubmit="return submitReg(event)">
+        <div class="f-row ani d2"><label>姓名 *</label><input type="text" id="f-name" placeholder="请输入姓名" required></div>
+        <div class="f-row ani d2"><label>单位 *</label><input type="text" id="f-org" placeholder="请输入工作单位" required></div>
+        <div class="f-row ani d3"><label>邮箱 *</label><input type="email" id="f-email" placeholder="name@company.com" required></div>
+        <div class="f-row ani d3"><label>手机 / 微信</label><input type="text" id="f-phone" placeholder="便于会务组联系"></div>
+        <div class="f-row ani d4"><label>参会意向</label>
+          <select id="f-type">
+            <option>全程参会</option><option>仅参加主旨论坛</option><option>分论坛演讲/报告</option>
+            <option>展览/展位</option><option>赞助合作</option><option>其他咨询</option>
+          </select>
+        </div>
+        <button type="submit" class="cta gold submit-btn ani d5">提交报名信息 →</button>
+      </form>
+      <div class="wechat-row ani d5">
+        <img src="wechat-qr.jpg" alt="微信二维码">
+        <div class="wc-t">扫码添加大会客服微信<small>备注"BID2026+姓名"快速通过</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- P9 尾页 -->
+  <section class="page p9">
+    <div class="page-inner">
+      <span class="sec-tag ani">REGISTER NOW</span>
+      <div class="big ani d1">与全球生物医药力量同行</div>
+      <div class="gold-line ani d1"></div>
+      <p class="ani d2" style="font-size:13px;color:var(--text);line-height:1.9">200+ 专家学者 · 企业家 · 投资人<br>齐聚上海，解码生物医药产业化破局之路</p>
+      <div class="cta-row ani d3">
+        <a class="cta gold" href="https://www.gala-tech.cn/bioexpo2026/default.asp">立即报名 →</a>
+        <a class="cta" href="https://www.gala-tech.cn/bioexpo2026en/default.asp" style="margin-left:8px">English</a>
+      </div>
+      <div class="note ani d4">更多会议信息请访问大会官网<br>https://www.gala-tech.cn/bioexpo2026/</div>
+      <div class="copy ani d5">© 2017-2026 BIT Convention Inc. All Rights Reserved.<br>The Biopharm Industry Development Congress 2026</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- 报名结果弹层 -->
 <div class="modal" id="regModal">
   <div class="modal-box">
     <h3>✓ 报名信息已生成</h3>
@@ -499,133 +371,138 @@
 </div>
 
 <script>
-  // 粒子动画
-  (function(){
-    var box=document.getElementById('particles'),n=16;
-    for(var i=0;i<n;i++){
-      var s=document.createElement('span');
-      var size=3+Math.random()*5;
-      s.style.width=s.style.height=size+'px';
-      s.style.left=(Math.random()*100)+'%';
-      s.style.top=(Math.random()*100)+'%';
-      s.style.animationDuration=(5+Math.random()*8)+'s';
-      s.style.animationDelay=(Math.random()*6)+'s';
-      box.appendChild(s);
-    }
-  })();
-  // 分论坛切换
-  function switchTrack(t){
-    document.getElementById('forumA').style.display=t==='a'?'grid':'none';
-    document.getElementById('forumB').style.display=t==='b'?'grid':'none';
-    document.getElementById('forumC').style.display=t==='c'?'grid':'none';
-    var tabs=document.querySelectorAll('.track-tab');
-    tabs[0].className='track-tab'+(t==='a'?' active-a':'');
-    tabs[1].className='track-tab'+(t==='b'?' active-b':'');
-    tabs[2].className='track-tab'+(t==='c'?' active-c':'');
+  // ===== 翻页逻辑 =====
+  var pages = document.getElementById('pages');
+  var total = pages.children.length;
+  var cur = 0, startY = 0;
+  var dotsBox = document.getElementById('dots');
+  for (var i = 0; i < total; i++) {
+    var d = document.createElement('i');
+    if (i === 0) d.className = 'on';
+    (function (idx) { d.addEventListener('click', function () { go(idx); }); })(i);
+    dotsBox.appendChild(d);
   }
-  // 滚动渐入 + 数字滚动（交错延迟）
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('visible');
-        var num=e.target.querySelector('.num');
-        if(num&&!num.dataset.done){
-          num.dataset.done=1;
-          var target=+num.dataset.count,cur=0,step=Math.max(1,Math.ceil(target/38));
-          var t=setInterval(function(){
-            cur+=step; if(cur>=target){cur=target;clearInterval(t)}
-            num.textContent=cur;
-          },26);
-        }
-        io.unobserve(e.target);
+  document.getElementById('totalPage').textContent = total;
+  function go(i) {
+    cur = Math.max(0, Math.min(total - 1, i));
+    pages.style.transform = 'translateY(-' + cur * 100 + '%)';
+    var ds = dotsBox.children;
+    for (var j = 0; j < ds.length; j++) ds[j].className = j === cur ? 'on' : '';
+    document.getElementById('curPage').textContent = cur + 1;
+    // 激活当前页动画 + 暂停/继续视频
+    for (var k = 0; k < total; k++) {
+      pages.children[k].classList.toggle('active', k === cur);
+    }
+    var v = pages.children[cur].querySelector('video');
+    if (v) { try { v.play(); } catch (e) {} }
+    // 当前页视频暂停其他页
+    for (var k2 = 0; k2 < total; k2++) {
+      if (k2 !== cur) {
+        var v2 = pages.children[k2].querySelector('video');
+        if (v2 && !v2.paused) v2.pause();
       }
-    });
-  },{threshold:.12});
-  // 卡片交错延迟
-  var groups=document.querySelectorAll('.org-grid,.stats,.forum-grid,.speaker-grid,.act-list');
-  groups.forEach(function(g){
-    Array.prototype.forEach.call(g.children,function(el,i){
-      el.style.transitionDelay=(i%4*90)+'ms';
-    });
-  });
-  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+    }
+  }
+  // 触摸翻页
+  document.addEventListener('touchstart', function (e) {
+    startY = e.touches[0].clientY;
+    if (e.target.closest('.carousel') || e.target.closest('.page-inner')) {
+      // 允许内部滚动区域自然滚动
+      if (e.target.closest('.page-inner') && e.target.closest('.page-inner').scrollHeight > e.target.closest('.page-inner').clientHeight + 20) {
+        // 内部可滚：交给原生
+        return;
+      }
+    }
+    e.preventDefault();
+  }, { passive: false });
+  document.addEventListener('touchend', function (e) {
+    var dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dy) > 55) {
+      if (dy < 0) go(cur + 1); else go(cur - 1);
+    }
+  }, { passive: true });
+  // 滚轮支持（桌面预览）
+  document.addEventListener('wheel', function (e) {
+    if (Math.abs(e.deltaY) > 30) {
+      if (e.deltaY > 0) go(cur + 1); else go(cur - 1);
+    }
+  }, { passive: true });
+
+  // ===== 分论坛切换 =====
+  function switchTrack(t) {
+    document.getElementById('forumA').style.display = t === 'a' ? 'grid' : 'none';
+    document.getElementById('forumB').style.display = t === 'b' ? 'grid' : 'none';
+    document.getElementById('forumC').style.display = t === 'c' ? 'grid' : 'none';
+    var tabs = document.querySelectorAll('.track-tab');
+    tabs[0].className = 'track-tab' + (t === 'a' ? ' active-a' : '');
+    tabs[1].className = 'track-tab' + (t === 'b' ? ' active-b' : '');
+    tabs[2].className = 'track-tab' + (t === 'c' ? ' active-c' : '');
+  }
+
+  // ===== 轮播 =====
+  (function () {
+    var track = document.getElementById('carTrack');
+    var slides = track.children.length;
+    var dots = document.getElementById('carDots');
+    for (var i = 0; i < slides; i++) {
+      var d = document.createElement('i');
+      if (i === 0) d.className = 'on';
+      (function (idx) { d.addEventListener('click', function () { cg(idx); }); })(i);
+      dots.appendChild(d);
+    }
+    var c = 0, timer = null;
+    function cg(i) {
+      c = (i + slides) % slides;
+      track.style.transform = 'translateX(-' + c * 100 + '%)';
+      var ds = dots.children;
+      for (var j = 0; j < ds.length; j++) ds[j].className = j === c ? 'on' : '';
+    }
+    function auto() { timer = setInterval(function () { cg(c + 1); }, 4000); }
+    track.addEventListener('touchstart', function () { if (timer) clearInterval(timer); }, { passive: true });
+    track.addEventListener('touchend', function () { auto(); }, { passive: true });
+    auto();
+  })();
+
+  // ===== 音乐 =====
+  var bgm = document.getElementById('bgm'), musicOn = false;
+  function toggleMusic() {
+    if (musicOn) { bgm.pause(); musicOn = false; document.getElementById('musicBtn').classList.remove('playing'); }
+    else {
+      var p = bgm.play(); if (p && p.catch) p.catch(function () {});
+      musicOn = true; document.getElementById('musicBtn').classList.add('playing');
+    }
+  }
 
   // ===== 报名表单 =====
   var REG_EMAIL = 'wxwang@bitcongress.com';
   var regText = '';
-  function submitReg(e){
+  function submitReg(e) {
     e.preventDefault();
-    var name=document.getElementById('f-name').value.trim();
-    var org=document.getElementById('f-org').value.trim();
-    var title=document.getElementById('f-title').value.trim();
-    var email=document.getElementById('f-email').value.trim();
-    var phone=document.getElementById('f-phone').value.trim();
-    var type=document.getElementById('f-type').value;
-    var msg=document.getElementById('f-msg').value.trim();
-    if(!name||!org||!email){alert('请填写姓名、单位和邮箱');return false}
-    regText='【BID-2026 报名信息】\n姓名：'+name+'\n单位：'+org+(title?'\n职务：'+title:'')+'\n邮箱：'+email+(phone?'\n手机/微信：'+phone:'')+'\n参会意向：'+type+(msg?'\n留言：'+msg:'');
-    document.getElementById('regInfo').textContent=regText;
-    document.getElementById('mailLink').href='mailto:'+REG_EMAIL+'?subject='+encodeURIComponent('BID-2026 报名 - '+name)+'&body='+encodeURIComponent(regText);
+    var name = document.getElementById('f-name').value.trim();
+    var org = document.getElementById('f-org').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var phone = document.getElementById('f-phone').value.trim();
+    var type = document.getElementById('f-type').value;
+    if (!name || !org || !email) { alert('请填写姓名、单位和邮箱'); return false; }
+    regText = '【BID-2026 报名信息】\n姓名：' + name + '\n单位：' + org + '\n邮箱：' + email + (phone ? '\n手机/微信：' + phone : '') + '\n参会意向：' + type;
+    document.getElementById('regInfo').textContent = regText;
+    document.getElementById('mailLink').href = 'mailto:' + REG_EMAIL + '?subject=' + encodeURIComponent('BID-2026 报名 - ' + name) + '&body=' + encodeURIComponent(regText);
     document.getElementById('regModal').classList.add('show');
     return false;
   }
-  function copyReg(){
-    var ta=document.createElement('textarea');ta.value=regText;
-    document.body.appendChild(ta);ta.select();
-    try{document.execCommand('copy')}catch(e){}
+  function copyReg() {
+    var ta = document.createElement('textarea'); ta.value = regText;
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
     document.body.removeChild(ta);
-    var b=document.querySelector('.m-copy');var o=b.textContent;
-    b.textContent='✓ 已复制';setTimeout(function(){b.textContent=o},1800);
+    var b = document.querySelector('.m-copy'); var o = b.textContent;
+    b.textContent = '✓ 已复制'; setTimeout(function () { b.textContent = o; }, 1800);
   }
-  function closeModal(){document.getElementById('regModal').classList.remove('show')}
-  document.getElementById('regModal').addEventListener('click',function(e){
-    if(e.target===this)closeModal();
-  });
+  function closeModal() { document.getElementById('regModal').classList.remove('show'); }
+  document.getElementById('regModal').addEventListener('click', function (e) { if (e.target === this) closeModal(); });
 
-  // ===== 背景音乐 =====
-  var bgm=document.getElementById('bgm'),musicOn=false;
-  function toggleMusic(){
-    if(musicOn){bgm.pause();musicOn=false;document.getElementById('musicBtn').classList.remove('playing')}
-    else{
-      var p=bgm.play();
-      if(p&&p.catch)p.catch(function(){});
-      musicOn=true;document.getElementById('musicBtn').classList.add('playing');
-    }
-  }
-
-  // ===== 轮播 =====
-  (function(){
-    var track=document.getElementById('carTrack');
-    var slides=track.children.length;
-    var dots=document.getElementById('carDots');
-    for(var i=0;i<slides;i++){
-      var d=document.createElement('i');
-      if(i===0)d.className='on';
-      (function(idx){d.addEventListener('click',function(){go(idx)})})(i);
-      dots.appendChild(d);
-    }
-    var cur=0,startX=0,deltaX=0,timer=null;
-    function go(i){
-      cur=(i+slides)%slides;
-      track.style.transform='translateX(-'+cur*100+'%)';
-      var ds=dots.children;
-      for(var j=0;j<ds.length;j++)ds[j].className=j===cur?'on':'';
-    }
-    function auto(){timer=setInterval(function(){go(cur+1)},4000)}
-    function stop(){if(timer){clearInterval(timer);timer=null}}
-    track.addEventListener('touchstart',function(e){stop();startX=e.touches[0].clientX},{passive:true});
-    track.addEventListener('touchmove',function(e){
-      deltaX=e.touches[0].clientX-startX;
-      track.style.transition='none';
-      track.style.transform='translateX(calc(-'+cur*100+'% + '+deltaX+'px))';
-    },{passive:true});
-    track.addEventListener('touchend',function(){
-      track.style.transition='';
-      if(deltaX<-45)go(cur+1); else if(deltaX>45)go(cur-1); else go(cur);
-      deltaX=0;auto();
-    });
-    auto();
-  })();
+  // 初始激活
+  pages.children[0].classList.add('active');
 </script>
 </body>
 </html>
