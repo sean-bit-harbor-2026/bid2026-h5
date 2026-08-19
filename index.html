@@ -428,6 +428,17 @@
     }
   }, { passive: true });
 
+  // ===== 点击翻页兜底（上半屏上一页 / 下半屏下一页） =====
+  document.addEventListener('click', function (e) {
+    // 排除交互元素（按钮/链接/表单/轮播/指示器/音乐）
+    var t = e.target;
+    if (t.closest('a,button,input,select,textarea,.carousel,.dots,.music-btn,.modal')) return;
+    var y = e.clientY;
+    var h = window.innerHeight;
+    if (y < h * 0.3) go(cur - 1);
+    else if (y > h * 0.68) go(cur + 1);
+  });
+
   // ===== 分论坛切换 =====
   function switchTrack(t) {
     document.getElementById('forumA').style.display = t === 'a' ? 'grid' : 'none';
